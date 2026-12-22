@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" role="img" aria-labelledby="title desc">
+  <title id="title">System architecture diagram</title>
+  <desc id="desc">React client talks to a layered Node API; services use models backed by an in-memory store in the demo and PostgreSQL in production design; payments go to a mock gateway.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .head { font:700 20px "Segoe UI", Arial, sans-serif; fill:#0f172a; }
+      .body { font:15px "Segoe UI", Arial, sans-serif; fill:#475569; }
+      .tag { font:700 12px "Segoe UI", Arial, sans-serif; letter-spacing:1.5px; }
+      .flow { stroke:#0f766e; stroke-width:2.5; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1180" height="640" fill="#f8fafc"/>
+  <text x="590" y="52" text-anchor="middle" class="head" font-size="28">Architecture</text>
+
+  <rect x="50" y="110" width="250" height="420" rx="18" class="box"/>
+  <rect x="50" y="110" width="250" height="8" rx="4" fill="#2563eb"/>
+  <text x="78" y="152" class="tag" fill="#2563eb">CLIENT · TYPESCRIPT</text>
+  <text x="78" y="188" class="head">React storefront</text>
+  <text x="78" y="224" class="body">Pages: home, product,</text>
+  <text x="78" y="248" class="body">cart, checkout, orders,</text>
+  <text x="78" y="272" class="body">login, admin</text>
+  <text x="78" y="316" class="body">Hooks: useProducts,</text>
+  <text x="78" y="340" class="body">useCart, useAuth</text>
+  <text x="78" y="384" class="body">Typed API client</text>
+  <text x="78" y="408" class="body">(src/client/api)</text>
+  <text x="78" y="452" class="body">Shared contracts:</text>
+  <text x="78" y="476" class="body">src/shared/types.ts</text>
+
+  <rect x="400" y="110" width="380" height="420" rx="18" class="box"/>
+  <rect x="400" y="110" width="380" height="8" rx="4" fill="#0f766e"/>
+  <text x="428" y="152" class="tag" fill="#0f766e">SERVER · NODE (ZERO DEPENDENCIES)</text>
+  <text x="428" y="188" class="head">Layered REST API</text>
+  <g class="body">
+    <text x="428" y="228">Routes → Controllers (validation)</text>
+    <text x="428" y="262">Services: auth · products · cart</text>
+    <text x="428" y="290">orders · mock payments</text>
+    <text x="428" y="330">Middleware: bearer tokens,</text>
+    <text x="428" y="354">admin role checks</text>
+    <text x="428" y="394">Security: scrypt password</text>
+    <text x="428" y="418">hashing, constant-time verify</text>
+    <text x="428" y="458">Money in integer cents (AUD),</text>
+    <text x="428" y="482">GST-inclusive totals</text>
+  </g>
+
+  <rect x="880" y="110" width="250" height="190" rx="18" class="box"/>
+  <rect x="880" y="110" width="250" height="8" rx="4" fill="#7c3aed"/>
+  <text x="908" y="152" class="tag" fill="#7c3aed">DATA</text>
+  <text x="908" y="188" class="head">Models</text>
+  <text x="908" y="224" class="body">Demo: in-memory store</text>
+  <text x="908" y="248" class="body">with fictional seed data</text>
+  <text x="908" y="282" class="body">Production design:</text>
+  <text x="908" y="306" class="body">PostgreSQL schema.sql</text>
+
+  <rect x="880" y="340" width="250" height="190" rx="18" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="908" y="382" class="tag" fill="#b45309">PAYMENTS · MOCK</text>
+  <text x="908" y="418" class="head">Mock gateway</text>
+  <text x="908" y="454" class="body">Last-4-digits only.</text>
+  <text x="908" y="478" class="body">4242 approves,</text>
+  <text x="908" y="502" class="body">0002 declines.</text>
+
+  <path class="flow" d="M300 300 H392"/>
+  <text x="346" y="282" text-anchor="middle" class="body" font-size="13">JSON / HTTPS</text>
+  <path class="flow" d="M780 205 H872"/>
+  <path class="flow" d="M780 435 H872"/>
+  <text x="590" y="592" text-anchor="middle" class="body">Tests hit the real HTTP API with node:test — no mocks of the server itself.</text>
+</svg>
